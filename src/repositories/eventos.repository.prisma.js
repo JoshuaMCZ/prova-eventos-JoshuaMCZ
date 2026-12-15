@@ -12,6 +12,6 @@ export class EventosRepositoryPrisma {
   }
 
   async criar(dados){
-    return prisma.evento.create({ data: dados, include: { curso: true } });
+    return prisma.evento.create({ data: dados, include: { local: true } });
   }
 }
