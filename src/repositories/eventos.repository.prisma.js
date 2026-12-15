@@ -5,13 +5,13 @@ import { prisma } from '../config/database.js';
 export class EventosRepositoryPrisma {
   // TODO: implemente os métodos (lembre do include do local).
   async listarTodos(){
-    return this.prisma.evento.findMany();
+    return prisma.evento.findMany();
   }
   async buscarPorId(id){
-    return this.prisma.evento.findUnique({ where: { id } });
+    return prisma.evento.findUnique({ where: { id } });
   }
 
   async criar(dados){
-    return this.prisma.evento.create({ data: dados, include: { curso: true } });
+    return prisma.evento.create({ data: dados, include: { curso: true } });
   }
 }

@@ -3,7 +3,7 @@ import { prisma } from '../config/database.js';
 // Métodos: listarTodos(), buscarPorId(id), criar({ nome, cidade }). Tudo assíncrono.
 export class LocaisRepositoryPrisma {
   async listarTodos(){
-    return this.prisma.local.findMany({ orderBy: {nome: "asc"} });
+    return prisma.local.findMany({ orderBy: {nome: "asc"} });
   }
 
   async buscarPorId(id){

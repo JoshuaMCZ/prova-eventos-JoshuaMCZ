@@ -37,8 +37,9 @@ export function criarRotas() {
   router.get("/api/locais", locaisController.listar)
   router.post("/api/locais", validarLocal ,locaisController.criar)
 
-  router.get("/api/eventos", eventosController.listar)
-  router.get("/api/eventos", validarEvento, eventosController.criar)
+  router.get("/api/eventos", eventosController.listarApi)
+  router.post("/api/eventos", validarEvento, eventosController.criar)
+  router.get("/eventos", eventosController.pagina)
   // TODO: instanciar repositórios, services e controllers; declarar as rotas acima.
 
   return router;

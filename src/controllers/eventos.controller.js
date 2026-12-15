@@ -3,15 +3,19 @@
 export class EventosController {
   constructor(service) { 
     this.service = service; 
-    for (const m of ["listar", "criar"]) this[m] = this[m].bind(this);
+    for (const m of ["listarApi", "criar", "pagina"]) this[m] = this[m].bind(this);
   }
   // TODO: listarApi, criar, pagina.
-  async listar(req, res, next){
+  async listarApi(req, res, next){
     try { res.json(await this.service.listar());} catch(e) { next(e); }
   }
 
   async criar(req, res, next){
-    try { res.satus(201).json(await this.service.criar(req.body));} catch(e) { next(e); }
+    try { res.status(201).json(await this.service.criar(req.body));} catch(e) { next(e); }
   }
+
+ async pagina(req, res, next){
+  try{ res.render("eventos/index", { titulo: "Eventos", eventos: await this.service.listar()}); } catch(e) { next(e); }
+ }
 
 }

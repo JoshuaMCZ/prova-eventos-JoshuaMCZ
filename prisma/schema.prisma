@@ -21,7 +21,7 @@ model Local {
 model Evento {
   id Int @id @default(autoincrement())
   titulo String
-  data DateTime
+  data String
   vagas Int
   nomeLocal String
   local Local @relation(fields: [nomeLocal], references: [nome])
