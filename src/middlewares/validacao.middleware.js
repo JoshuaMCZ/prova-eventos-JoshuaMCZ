@@ -8,11 +8,19 @@
 
 export function validarLocal(req, res, next) {
   // TODO: validar req.body.{nome, cidade}
+  const { nome, cidade } = req.body ?? {};
+  const erros[];
+
+  if(!nome) erros.push("Nome do local é obrigatório.")
+  if(!cidade) erros.push("Cidade do local é obrigatória.")
+  if(erros.length) return res.status(400).json({ erros });
+
   next();
 }
 
 export function validarEvento(req, res, next) {
   // TODO: validar req.body.{titulo, data, vagas, localId}
+  const { titulo, data, vagas, localId } = req.body ?? {};
   next();
 }
 
