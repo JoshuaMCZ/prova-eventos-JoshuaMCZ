@@ -4,9 +4,9 @@ import { LocaisRepositoryPrisma } from '../repositories/locais.repository.prisma
 import { LocaisService } from '../services/locais.service.js';
 import { LocaisController } from '../controllers/locais.controller.js';
 import { EventosRepositoryPrisma } from '../repositories/eventos.repository.prisma.js';
-import { EventosService, EventosService } from '../services/eventos.service.js';
+import { EventosService } from '../services/eventos.service.js';
 import { EventosController } from '../controllers/eventos.controller.js';
-import { validarLocal } from '../middlewares/validacao.middleware.js';
+import { validarLocal, validarEvento } from '../middlewares/validacao.middleware.js';
 
 // COMPOSITION ROOT + ROTAS. Monte a cadeia (repository -> service -> controller)
 // e declare as rotas abaixo. Ligue os middlewares de validação nos POST.
