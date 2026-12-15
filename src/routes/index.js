@@ -3,6 +3,9 @@ import { Router } from 'express';
 import { LocaisRepositoryPrisma } from '../repositories/locais.repository.prisma.js';
 import { LocaisService } from '../services/locais.service.js';
 import { LocaisController } from '../controllers/locais.controller.js';
+import { EventosRepositoryPrisma } from '../repositories/eventos.repository.prisma.js';
+import { EventosService, EventosService } from '../services/eventos.service.js';
+import { EventosController } from '../controllers/eventos.controller.js';
 import { validarLocal } from '../middlewares/validacao.middleware.js';
 
 // COMPOSITION ROOT + ROTAS. Monte a cadeia (repository -> service -> controller)
@@ -25,10 +28,17 @@ export function criarRotas() {
   const locaisService = new LocaisService(locaisRepo);
   const locaisController = new LocaisController(locaisService);
 
+  const eventosRepo = new EventosRepositoryPrisma();
+  const eventosService = new EventosService(eventosRepo, locaisRepo);
+  const eventosController = new EventosController(eventosService)
+
   const router = Router();
 
   router.get("/api/locais", locaisController.listar)
   router.post("/api/locais", validarLocal ,locaisController.criar)
+
+  router.get("/api/eventos", eventosController.listar)
+  router.get("/api/eventos", validarEvento, eventosController.criar)
   // TODO: instanciar repositórios, services e controllers; declarar as rotas acima.
 
   return router;
