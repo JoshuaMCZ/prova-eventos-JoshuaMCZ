@@ -5,9 +5,6 @@
 //   validarLocal  — nome e cidade obrigatórios.
 //   validarEvento — titulo obrigatório; data no formato AAAA-MM-DD; vagas inteiro > 0;
 //                   localId inteiro válido.
-// Bônus:
-//   validarParticipante — nome obrigatório; email com formato válido.
-//   validarInscricao    — participanteId e eventoId inteiros válidos.
 
 export function validarLocal(req, res, next) {
   // TODO: validar req.body.{nome, cidade}

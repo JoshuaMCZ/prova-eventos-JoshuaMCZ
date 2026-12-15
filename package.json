@@ -11,10 +11,22 @@
   "dependencies": {
     "@prisma/client": "^5.22.0",
     "ejs": "^3.1.10",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "express-ejs-layouts": "^2.5.1"
   },
   "devDependencies": {
     "prisma": "^5.22.0"
-  }
+  },
+  "main": "server.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoshuaMCZ/prova-eventos-JoshuaMCZ.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JoshuaMCZ/prova-eventos-JoshuaMCZ/issues"
+  },
+  "homepage": "https://github.com/JoshuaMCZ/prova-eventos-JoshuaMCZ#readme"
 }
