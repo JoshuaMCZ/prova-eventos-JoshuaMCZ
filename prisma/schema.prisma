@@ -23,7 +23,7 @@ model Evento {
   titulo String
   data String
   vagas Int
-  nomeLocal String
-  local Local @relation(fields: [nomeLocal], references: [nome])
+  localId Int
+  local Local @relation(fields: [localId], references: [id])
   @@map("eventos")
 }

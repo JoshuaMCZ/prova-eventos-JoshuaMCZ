@@ -9,7 +9,7 @@ export class EventosService {
     return this.repo.listarTodos();
   }
   async buscarPorId(id){
-    return this.repo.buscarPorId();
+    return this.repo.buscarPorId(id);
   }
   async criar(dados){
     const local = await this.locaisRepo.buscarPorId(dados.localId);
